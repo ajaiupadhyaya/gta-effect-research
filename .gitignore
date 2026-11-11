@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+data/raw/
+data/processed/
+*.aux
+*.log
+*.fdb_latexmk
+*.fls
+*.out

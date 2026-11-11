@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+x-amz-id-2: LqpHzDSLXlgLxztCALmz9UyK5oMU7vRsSUufh90g+eLPfMmL07cA/YC7bg24FaqZqhVeVGtREq8=
+x-amz-request-id: K31PDKKWX2T2FEER
+Server: AmazonS3
+Date: Wed, 11 Nov 2026 00:39:18 GMT
+Last-Modified: Thu, 20 Nov 2025 00:56:46 GMT
+ETag: "2a2af5b9d949f0a0a9d7bbf49decf1e2"
+x-amz-server-side-encryption: AES256
+Accept-Ranges: bytes
+Content-Type: binary/octet-stream
+Content-Length: 10355
+

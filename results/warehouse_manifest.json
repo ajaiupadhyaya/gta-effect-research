@@ -1,0 +1,514 @@
+{
+  "database_sha256": "25ef0ab300641d68c20827b496d7a2430a88e2e372d90e873b69109e219a0044",
+  "eia_coverage": {
+    "summary": {
+      "CISO": {
+        "first_valid_hour_end_utc": "2022-01-01T09:00:00+00:00",
+        "last_valid_hour_end_utc": "2026-01-01T08:00:00+00:00",
+        "valid_hours": 34963,
+        "unusable_hours_within_valid_range": 101,
+        "identical_archive_overlaps": 0,
+        "conflicting_archive_overlaps": 0
+      },
+      "ERCO": {
+        "first_valid_hour_end_utc": "2022-01-01T07:00:00+00:00",
+        "last_valid_hour_end_utc": "2026-01-01T06:00:00+00:00",
+        "valid_hours": 35016,
+        "unusable_hours_within_valid_range": 48,
+        "identical_archive_overlaps": 0,
+        "conflicting_archive_overlaps": 0
+      },
+      "ISNE": {
+        "first_valid_hour_end_utc": "2022-01-01T06:00:00+00:00",
+        "last_valid_hour_end_utc": "2026-01-01T05:00:00+00:00",
+        "valid_hours": 35062,
+        "unusable_hours_within_valid_range": 2,
+        "identical_archive_overlaps": 0,
+        "conflicting_archive_overlaps": 0
+      },
+      "MISO": {
+        "first_valid_hour_end_utc": "2022-01-01T06:00:00+00:00",
+        "last_valid_hour_end_utc": "2026-01-01T05:00:00+00:00",
+        "valid_hours": 35014,
+        "unusable_hours_within_valid_range": 50,
+        "identical_archive_overlaps": 0,
+        "conflicting_archive_overlaps": 0
+      },
+      "NYIS": {
+        "first_valid_hour_end_utc": "2022-01-01T06:00:00+00:00",
+        "last_valid_hour_end_utc": "2026-01-01T05:00:00+00:00",
+        "valid_hours": 35059,
+        "unusable_hours_within_valid_range": 5,
+        "identical_archive_overlaps": 0,
+        "conflicting_archive_overlaps": 0
+      },
+      "PJM": {
+        "first_valid_hour_end_utc": "2022-01-01T06:00:00+00:00",
+        "last_valid_hour_end_utc": "2026-01-01T05:00:00+00:00",
+        "valid_hours": 34944,
+        "unusable_hours_within_valid_range": 120,
+        "identical_archive_overlaps": 0,
+        "conflicting_archive_overlaps": 0
+      }
+    },
+    "by_extract": {
+      "EIA930_BALANCE_2022_Jan_Jun.csv": {
+        "CISO": {
+          "rows": 4343,
+          "invalid_mw": 3,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-01-01T09:00:00+00:00",
+          "last_hour_end_utc": "2022-07-01T07:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4340
+        },
+        "ERCO": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-01-01T07:00:00+00:00",
+          "last_hour_end_utc": "2022-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "ISNE": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2022-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "MISO": {
+          "rows": 4344,
+          "invalid_mw": 3,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2022-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4341
+        },
+        "NYIS": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2022-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "PJM": {
+          "rows": 4343,
+          "invalid_mw": 22,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2022-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4321
+        }
+      },
+      "EIA930_BALANCE_2022_Jul_Dec.csv": {
+        "CISO": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-07-01T08:00:00+00:00",
+          "last_hour_end_utc": "2023-01-01T08:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "ERCO": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2023-01-01T06:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "ISNE": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2023-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "MISO": {
+          "rows": 4416,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2023-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4416
+        },
+        "NYIS": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2023-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "PJM": {
+          "rows": 4417,
+          "invalid_mw": 1,
+          "duplicates": 0,
+          "first_hour_end_utc": "2022-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2023-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4416
+        }
+      },
+      "EIA930_BALANCE_2023_Jan_Jun.csv": {
+        "CISO": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-01-01T09:00:00+00:00",
+          "last_hour_end_utc": "2023-07-01T07:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "ERCO": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-01-01T07:00:00+00:00",
+          "last_hour_end_utc": "2023-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "ISNE": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2023-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "MISO": {
+          "rows": 4344,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2023-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4344
+        },
+        "NYIS": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2023-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "PJM": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2023-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        }
+      },
+      "EIA930_BALANCE_2023_Jul_Dec.csv": {
+        "CISO": {
+          "rows": 4417,
+          "invalid_mw": 2,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-07-01T08:00:00+00:00",
+          "last_hour_end_utc": "2024-01-01T08:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4415
+        },
+        "ERCO": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2024-01-01T06:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "ISNE": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2024-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "MISO": {
+          "rows": 4416,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2024-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4416
+        },
+        "NYIS": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2024-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "PJM": {
+          "rows": 4417,
+          "invalid_mw": 25,
+          "duplicates": 0,
+          "first_hour_end_utc": "2023-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2024-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4392
+        }
+      },
+      "EIA930_BALANCE_2024_Jan_Jun.csv": {
+        "CISO": {
+          "rows": 4367,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-01-01T09:00:00+00:00",
+          "last_hour_end_utc": "2024-07-01T07:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4367
+        },
+        "ERCO": {
+          "rows": 4367,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-01-01T07:00:00+00:00",
+          "last_hour_end_utc": "2024-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4367
+        },
+        "ISNE": {
+          "rows": 4367,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2024-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4367
+        },
+        "MISO": {
+          "rows": 4368,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2024-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4368
+        },
+        "NYIS": {
+          "rows": 4367,
+          "invalid_mw": 1,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2024-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4366
+        },
+        "PJM": {
+          "rows": 4367,
+          "invalid_mw": 22,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2024-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4345
+        }
+      },
+      "EIA930_BALANCE_2024_Jul_Dec.csv": {
+        "CISO": {
+          "rows": 4417,
+          "invalid_mw": 48,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-07-01T08:00:00+00:00",
+          "last_hour_end_utc": "2025-01-01T08:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4369
+        },
+        "ERCO": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2025-01-01T06:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "ISNE": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2025-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "MISO": {
+          "rows": 4416,
+          "invalid_mw": 24,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2025-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4392
+        },
+        "NYIS": {
+          "rows": 4417,
+          "invalid_mw": 2,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2025-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4415
+        },
+        "PJM": {
+          "rows": 4417,
+          "invalid_mw": 25,
+          "duplicates": 0,
+          "first_hour_end_utc": "2024-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2025-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4392
+        }
+      },
+      "EIA930_BALANCE_2025_Jan_Jun.csv": {
+        "CISO": {
+          "rows": 4343,
+          "invalid_mw": 24,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-01-01T09:00:00+00:00",
+          "last_hour_end_utc": "2025-07-01T07:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4319
+        },
+        "ERCO": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-01-01T07:00:00+00:00",
+          "last_hour_end_utc": "2025-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        },
+        "ISNE": {
+          "rows": 4343,
+          "invalid_mw": 2,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2025-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4341
+        },
+        "MISO": {
+          "rows": 4344,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2025-07-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4344
+        },
+        "NYIS": {
+          "rows": 4343,
+          "invalid_mw": 2,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2025-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4341
+        },
+        "PJM": {
+          "rows": 4343,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-01-01T06:00:00+00:00",
+          "last_hour_end_utc": "2025-07-01T04:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4343
+        }
+      },
+      "EIA930_BALANCE_2025_Jul_Dec.csv": {
+        "CISO": {
+          "rows": 4417,
+          "invalid_mw": 24,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-07-01T08:00:00+00:00",
+          "last_hour_end_utc": "2026-01-01T08:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4393
+        },
+        "ERCO": {
+          "rows": 4417,
+          "invalid_mw": 48,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2026-01-01T06:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4369
+        },
+        "ISNE": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2026-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "MISO": {
+          "rows": 4416,
+          "invalid_mw": 23,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-07-01T06:00:00+00:00",
+          "last_hour_end_utc": "2026-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4393
+        },
+        "NYIS": {
+          "rows": 4417,
+          "invalid_mw": 0,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2026-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4417
+        },
+        "PJM": {
+          "rows": 4417,
+          "invalid_mw": 25,
+          "duplicates": 0,
+          "first_hour_end_utc": "2025-07-01T05:00:00+00:00",
+          "last_hour_end_utc": "2026-01-01T05:00:00+00:00",
+          "missing_rows": 0,
+          "valid_hours": 4392
+        }
+      }
+    }
+  },
+  "nyiso_exclusions": {
+    "forecast_files_without_prior_day_timestamp": 2
+  },
+  "market_rows": 95304,
+  "archive_weather_days": 576,
+  "source_count": 76,
+  "strict_eia_first_publication_records": 0,
+  "strict_attention_first_publication_records": 0,
+  "newest_eia_interval_utc": "2026-01-01T08:00:00+00:00"
+}

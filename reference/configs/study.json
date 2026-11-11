@@ -1,0 +1,21 @@
+{
+  "release_status_at_verification": "scheduled",
+  "verified_on_local_date": "2026-11-10",
+  "release_local_date": "2026-11-19",
+  "playstation_5_preload_local_date": "2026-11-10",
+  "xbox_series_preload_utc": "2026-11-10T00:00:00Z",
+  "historical_data_before_utc": "2026-11-10T00:00:00Z",
+  "pilot": {
+    "balancing_authorities": {
+      "CISO": "America/Los_Angeles",
+      "ERCO": "America/Chicago",
+      "ISNE": "America/New_York",
+      "MISO": "America/Chicago",
+      "NYIS": "America/New_York",
+      "PJM": "America/New_York"
+    },
+    "first_target_utc": "2025-09-01T00:00:00Z",
+    "stop_target_utc": "2025-12-29T00:00:00Z",
+    "placebo_local_dates": ["2025-09-11", "2025-09-25", "2025-10-09", "2025-10-23", "2025-11-06", "2025-11-20", "2025-12-04", "2025-12-18"]
+  }
+}

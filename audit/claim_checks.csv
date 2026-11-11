@@ -1,0 +1,62 @@
+claim,expected,reproduced,artifact,status
+ridge vs prior_day point,-0.127,-0.127,results/historical/paired_intervals.csv,match
+ridge vs prior_day lower,-0.156,-0.156,results/historical/paired_intervals.csv,match
+ridge vs prior_day upper,-0.099,-0.099,results/historical/paired_intervals.csv,match
+lightgbm vs prior_day point,-0.099,-0.099,results/historical/paired_intervals.csv,match
+lightgbm vs prior_day lower,-0.130,-0.130,results/historical/paired_intervals.csv,match
+lightgbm vs prior_day upper,-0.065,-0.065,results/historical/paired_intervals.csv,match
+lightgbm vs ridge point,0.028,0.028,results/historical/paired_intervals.csv,match
+lightgbm vs ridge lower,-0.008,-0.008,results/historical/paired_intervals.csv,match
+lightgbm vs ridge upper,0.069,0.069,results/historical/paired_intervals.csv,match
+matched BA hours,51745,51745,results/historical/paired_intervals.csv,match
+ridge reduction percent,19.7,19.7,results/historical/paired_intervals.csv,match
+LightGBM reduction percent,15.4,15.4,results/historical/paired_intervals.csv,match
+mlp_load_only vs ridge_load_only point,0.006,0.006,results/attention_models/paired_intervals.csv,match
+mlp_load_only vs ridge_load_only lower,-0.028,-0.028,results/attention_models/paired_intervals.csv,match
+mlp_load_only vs ridge_load_only upper,0.042,0.042,results/attention_models/paired_intervals.csv,match
+ridge_attention vs ridge_load_only point,0.006,0.006,results/attention_models/paired_intervals.csv,match
+ridge_attention vs ridge_load_only lower,0.002,0.002,results/attention_models/paired_intervals.csv,match
+ridge_attention vs ridge_load_only upper,0.011,0.011,results/attention_models/paired_intervals.csv,match
+mlp_attention vs mlp_load_only point,-0.003,-0.003,results/attention_models/paired_intervals.csv,match
+mlp_attention vs mlp_load_only lower,-0.015,-0.015,results/attention_models/paired_intervals.csv,match
+mlp_attention vs mlp_load_only upper,0.010,0.010,results/attention_models/paired_intervals.csv,match
+NYIS weather hours,8700,8700,results/weather/nyis_weather_comparison.json,match
+NYIS weather point,0.112,0.112,results/weather/nyis_weather_comparison.json,match
+NYIS weather lower,0.013,0.013,results/weather/nyis_weather_comparison.json,match
+NYIS weather upper,0.240,0.240,results/weather/nyis_weather_comparison.json,match
+complete fallback placebos,144,144,results/launch/placebo_daily.csv,match
+fallback placebo minimum,-21.1,-21.1,results/launch/placebo_daily.csv,match
+fallback placebo maximum,19.9,19.9,results/launch/placebo_daily.csv,match
+NYISO historical hours,95304,95304,results/nyiso/spread_models.csv,match
+raw_spread usual_expected_load,4.22,4.22,results/nyiso/spread_models.csv,match
+raw_spread high_expected_load,12.55,12.55,results/nyiso/spread_models.csv,match
+spread_capped_at_250 high_expected_load,7.35,7.35,results/nyiso/spread_models.csv,match
+lagged surprise MAE,40.23,40.23,results/nyiso/spread_forecast_scores.csv,match
+zero spread MAE,13.87,13.87,results/nyiso/spread_forecast_scores.csv,match
+predictive price matched hours,48576,48576,results/nyiso/spread_forecast_comparison.json,match
+incremental lagged surprise point,-0.32,-0.32,results/nyiso/spread_forecast_comparison.json,match
+incremental lagged surprise lower,-0.75,-0.75,results/nyiso/spread_forecast_comparison.json,match
+incremental lagged surprise upper,0.13,0.13,results/nyiso/spread_forecast_comparison.json,match
+byte comparison: figures/forecast_ablations.png,936e7dec5e17aecd7cded6cc066d3231c0bd074ce59742d7c214ac671bd3839a,936e7dec5e17aecd7cded6cc066d3231c0bd074ce59742d7c214ac671bd3839a,figures/forecast_ablations.png,match
+byte comparison: figures/historical_counterfactual.png,6fd94de9889c75d04c6e9b26ab0cfaaf995df4319c48838d90f2f4f9fa4a64ee,6fd94de9889c75d04c6e9b26ab0cfaaf995df4319c48838d90f2f4f9fa4a64ee,figures/historical_counterfactual.png,match
+byte comparison: figures/placebo_distribution.png,8b54c671d81d3a848f4ed1e695d64476fc1ae52b99d33143bddbd6c4d96cdac1,8b54c671d81d3a848f4ed1e695d64476fc1ae52b99d33143bddbd6c4d96cdac1,figures/placebo_distribution.png,match
+byte comparison: figures/price_associations.png,57373be17fcc7177b4f4985cbc8ebe2d54ab7d1be11003d193d6237c66952883,57373be17fcc7177b4f4985cbc8ebe2d54ab7d1be11003d193d6237c66952883,figures/price_associations.png,match
+byte comparison: figures/study_design.png,df302ae1675cb15969ab30d20f62c9ac24a84b6c2187b8d8cb9b7c1a6ffbdbf1,df302ae1675cb15969ab30d20f62c9ac24a84b6c2187b8d8cb9b7c1a6ffbdbf1,figures/study_design.png,match
+byte comparison: paper/forecast_table.tex,6794c9e01c5d7509ba9a79cc5d2e7fca677b85b18b9a7b0061f82178e15c5cbc,6794c9e01c5d7509ba9a79cc5d2e7fca677b85b18b9a7b0061f82178e15c5cbc,paper/forecast_table.tex,match
+byte comparison: paper/values.tex,e577100e58d11197928054e461318db50165795ed6d40ee24959482e05bcbc41,e577100e58d11197928054e461318db50165795ed6d40ee24959482e05bcbc41,paper/values.tex,match
+byte comparison: results/attention_models/manifest.json,54a4284f8f3427816e44d5b4947ead4eab37d1a7ec12c2ec448ceb6477c3aef4,54a4284f8f3427816e44d5b4947ead4eab37d1a7ec12c2ec448ceb6477c3aef4,results/attention_models/manifest.json,match
+byte comparison: results/attention_models/model_metrics.csv,26a9e9fdf5a5d4f8d984029de580eb46bb48730fbeb5fa01c5d88660ee7abeab,26a9e9fdf5a5d4f8d984029de580eb46bb48730fbeb5fa01c5d88660ee7abeab,results/attention_models/model_metrics.csv,match
+byte comparison: results/attention_models/paired_intervals.csv,37f3897de4019e1ab580f0de4a5bb97b2998e1dabe2a32c1721b71ceec377046,37f3897de4019e1ab580f0de4a5bb97b2998e1dabe2a32c1721b71ceec377046,results/attention_models/paired_intervals.csv,match
+byte comparison: results/historical/fold_audit.csv,289f8a1dad2816920090e56d2467ba3ad1c9e20681e6d307cab2a65078546dd2,289f8a1dad2816920090e56d2467ba3ad1c9e20681e6d307cab2a65078546dd2,results/historical/fold_audit.csv,match
+byte comparison: results/historical/forecast_metrics.csv,2e449bce674e5a7268a4891664e79e05b81444c1dd1d57c9fbf912c904f2e48a,2e449bce674e5a7268a4891664e79e05b81444c1dd1d57c9fbf912c904f2e48a,results/historical/forecast_metrics.csv,match
+byte comparison: results/historical/paired_intervals.csv,d06d157ef5deffaf57e120b9b08b2b018998c0b52833ba12b072f25b71dd0679,d06d157ef5deffaf57e120b9b08b2b018998c0b52833ba12b072f25b71dd0679,results/historical/paired_intervals.csv,match
+byte comparison: results/historical/placebos.csv,0dfccefcf09ae9667fe9ead198c908863efad6862df5d1f9855b3210f9398210,0dfccefcf09ae9667fe9ead198c908863efad6862df5d1f9855b3210f9398210,results/historical/placebos.csv,match
+byte comparison: results/historical/run_manifest.json,fab846a882a518db5366528398f843814ad4f9d13cd9acfb784bdaceef679910,fab846a882a518db5366528398f843814ad4f9d13cd9acfb784bdaceef679910,results/historical/run_manifest.json,match
+byte comparison: results/launch/placebo_daily.csv,b2809bc4a35c4c771daabd32533ebbeeb3ef63f0a76ce90df17aa5d333fb7b37,b2809bc4a35c4c771daabd32533ebbeeb3ef63f0a76ce90df17aa5d333fb7b37,results/launch/placebo_daily.csv,match
+byte comparison: results/launch/placebo_hourly.csv,45c58ae2df2ec8c71bf2bec2e110a2a4b17b3b1753a2bba941c698439de9217b,45c58ae2df2ec8c71bf2bec2e110a2a4b17b3b1753a2bba941c698439de9217b,results/launch/placebo_hourly.csv,match
+byte comparison: results/launch/status.json,781fde439f27473c5da497bebed4fac4a5b7de721a675df09bf66106ce88575f,781fde439f27473c5da497bebed4fac4a5b7de721a675df09bf66106ce88575f,results/launch/status.json,match
+byte comparison: results/nyiso/matched_panel.csv.gz,c68fad283ae93408c493ebbaa5b10b10cfd85f67a7e30ff4bc20c0de1f501938,c68fad283ae93408c493ebbaa5b10b10cfd85f67a7e30ff4bc20c0de1f501938,results/nyiso/matched_panel.csv.gz,match
+byte comparison: results/nyiso/run_manifest.json,8e409abf475bff89f07e4ddc9b954e3c8fa93df7cae38549ea821de7839c9eb3,8e409abf475bff89f07e4ddc9b954e3c8fa93df7cae38549ea821de7839c9eb3,results/nyiso/run_manifest.json,match
+byte comparison: results/nyiso/spread_forecast_comparison.json,3c063f548d16d7652769cc9f322aa0cac00417998a79b8facf250a20b816eec1,3c063f548d16d7652769cc9f322aa0cac00417998a79b8facf250a20b816eec1,results/nyiso/spread_forecast_comparison.json,match
+byte comparison: results/nyiso/spread_forecast_scores.csv,894526f9853619003d4b4bce3eff84741da031b864da792860726d9c1849cbb4,894526f9853619003d4b4bce3eff84741da031b864da792860726d9c1849cbb4,results/nyiso/spread_forecast_scores.csv,match
+byte comparison: results/nyiso/spread_models.csv,45074f4fa3bfa6d238accdc80258647f7ca8c86ce6f001a8a97641abc38fb69a,45074f4fa3bfa6d238accdc80258647f7ca8c86ce6f001a8a97641abc38fb69a,results/nyiso/spread_models.csv,match

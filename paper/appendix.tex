@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\input{style.tex}
+\hypersetup{pdftitle={The GTA Effect: Technical Appendix}}
+\title{\vspace{-1em}\textbf{The GTA Effect}\\[.3em]\large Technical appendix and evidence grades}
+\author{Reproducibility, timing and falsification}
+\date{November 10, 2026}
+\begin{document}
+\maketitle
+\section{Evidence grades}
+\small
+\begin{tabular}{@{}p{.23\linewidth}p{.19\linewidth}p{.51\linewidth}@{}}
+\toprule
+Claim & Grade & Boundary or falsification condition\\\midrule
+Original numeric results & Verified replay & \AuditCount{} numeric and artifact checks matched. A new data vintage requires a new audit.\\
+One-hour load benefit & Exploratory & Revised archive with assumed latency. Original publications or a held-out year can overturn the ranking.\\
+Weather penalty & Exploratory & NYIS-only coarse forecast. The bounded-weather variant follows inspection of the failure pattern.\\
+Release timing & Scheduled & Dated first-party notice. Actual unlock and interruptions need independent verification.\\
+Exposure gradient & Withheld & Qualifying two-wave ownership and customer-weighted geographic mapping remain unavailable.\\
+Historical injection & Feasibility & Power varies with duration, shape, regional weights, residual model and weather.\\
+Price transmission & Association & Actual surprises can share shocks with real-time spreads. Relative units and response caps test stability.\\
+Virtual-bid value & Unestablished & Post-DAM inputs follow the bid gate. Eligibility, accepted positions and costs remain unevaluated.\\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\section{Sources and timing}
+EIA-930 reports hourly mean MW by UTC hour end. Canonical interval keys are unique, and unusable load is excluded and counted by file and authority. The common forecast sample requires four eligible weekly lags and at least one eligible daily lag. NYISO joins four market series and weather on internal zone and UTC hour beginning. Price and forecast records preserve chronological order at the repeated fall hour. The integrated load product supplies the explicit EST/EDT check. ZIP modification times describe the downloaded archive. They do not identify a unique original publication. The SQLite source table stores file URL, retrieval time and SHA-256.
+\exhibit{market_clock}{.96}{Typical NYISO local market sequence. Spacing is schematic. The tested forecast uses information made available after the virtual-bid decision.}
+
+\section{Load model and interval diagnostics}
+For hour ending $t$, issue is $t-2$ hours at one hour before start, $t-5$ hours at four hours before start, or noon on the previous local day. An EIA lag ending at $s$ is eligible under the simulation if $s+2\mathrm{h}\leq\mathrm{issue}$. Labels meet that elapsed-time rule at the monthly fit cutoff. Ridge uses training-only median fills and column scales. The additive specification appends positive-part functions of selected load ratios. LightGBM minimizes an absolute-error objective. A trailing 28-day calibration block gives an empirical absolute-residual radius around the refitted ridge forecast. Serial dependence and the refit prevent a finite-sample coverage guarantee.
+\exhibit{load_diagnostics}{.98}{EIA missing or invalid hours by UTC month and one-hour ridge MASE by local month. Authority-specific results use matched targets.}
+\exhibit{weather_diagnostic}{.92}{NYIS weather ablation by UTC evaluation month. Positive changes mean higher scaled error.}
+The scorecard reports bias, MAE, RMSE, WAPE, MASE, contiguous lag-one residual autocorrelation, 95th-percentile error, interval coverage and pinball loss where available. Strata include authority, season, weekday/weekend, local hour, expected load decile, and NYIS forecast temperature quartile. Intervals use 3-, 7- and 14-day joint blocks. Tests are exploratory and pointwise.
+
+\section{Synthetic injection and identification}
+Complete six-BA panels use September--November Thursdays from 2022 through 2025, excluding Thanksgiving and applicable Veterans Day. The pulse covers the first one, four or eight local hours. Each template allocates a peak across authorities and uses a rectangular pulse in local time. The load-weighted template uses other years to estimate baseline shares. Perturbations multiply those weights by lognormal noise and renormalize. The centered sensitivity subtracts month-by-BA-by-hour medians. The evaluation year never contributes to its own calibration. Calibration scores for the centered sensitivity also hold their own year out of centering. Detection uses a two-sided empirical threshold and reports the historical false-positive rate. Simulations measure feasibility for the specified fallback, with historical weather and other shocks still present.
+
+The original exposure interaction absorbs common national changes. Pre-event household measures, stable overlap, and a transparent BA crosswalk remain necessary. Confounding risks include pre-trends, weather differences, reserve outages, substitution between devices and geographic spillovers from network or cloud use. Timing stagger alone does not establish exogeneity. Actual event analysis should assess these threats after rollout verification and before interpreting any effect estimate.
+
+\section{Market diagnostics}
+\exhibit{spread_distribution}{.82}{Median and 5th--95th percentiles of archived hourly spreads by NYISO zone. The marks describe distributions.}
+\exhibit{market_forecasts}{.91}{Pointwise 95\% paired intervals for holdout MAE differences. Negative values favor the challenger.}
+Forecast diagnostics include central coverage, pinball loss, absolute-spread tails, Brier score, and spike precision and recall at 20\% predicted probability. A spike is a realized absolute spread of at least \$50/MWh. Clipped ridge uses training 1st and 99th percentiles. Regime thresholds use trailing expected load by zone. The pre-DAM experiment sets the issue time to 04:55 local the prior day. Its boosted model uses calendar terms and 48-, 72- and 168-hour lagged spreads and load errors gated by archive timestamps. It omits target day-ahead LBMP and target operator forecasts. The association uses realized same-hour surprises. Differences from the original forecast cannot be assigned to one change because timing, sample construction, features and model objective changed.
+
+\section{Artifact map}
+\small
+\begin{tabular}{@{}lp{.61\linewidth}@{}}
+\toprule
+Claim family & Evidence within the repository\\\midrule
+Reproduction & \texttt{audit/claim\_checks.csv}, discrepancy ledger, and frozen hashes\\
+Timing and eligibility & \texttt{audit/data\_vintages.csv}, HRRR, leakage and market feasibility\\
+Load forecasts & \texttt{results/model\_scorecard.csv}, paired contrasts, hourly predictions and fold audit\\
+Weather & \texttt{results/weather\_diagnostics.csv}, matched support and month results\\
+Power & \texttt{results/power\_analysis.csv}, thresholds, physical scenarios and placebo rows\\
+Market & \texttt{results/market\_scorecard.csv}, forecast contrasts, associations and quantiles\\
+Causal gate & \texttt{audit/identification\_gate.md} and the frozen preregistration\\
+\bottomrule
+\end{tabular}
+\end{document}

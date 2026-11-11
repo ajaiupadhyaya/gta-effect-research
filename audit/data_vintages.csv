@@ -1,0 +1,9 @@
+series,observed_or_valid_at,issue_or_archive_marker,publication_evidence,revision_status,prediction_class,source
+EIA-930 actual demand,UTC interval end,half-year file retrieval,typical timing only,revision possible,simulation only,https://www.eia.gov/electricity/930-content/about.html
+NYISO P-58C integrated actual load,local interval beginning,ZIP member modified local,archive proxy only,final archive,simulation only,https://mis.nyiso.com/public/P-58Clist.htm
+NYISO P-7 zonal load forecast,local interval beginning,ZIP member modified local,archive proxy only,revision possible,simulation after member cutoff,https://mis.nyiso.com/public/P-7list.htm
+NYISO P-2A day-ahead LBMP,local interval beginning,ZIP member modified local,archive proxy and operator schedule,corrected archive possible,simulation after clearing,https://mis.nyiso.com/public/P-2Alist.htm
+NYISO P-4A integrated real-time LBMP,local interval beginning,ZIP member modified local,archive proxy only,corrected archive possible,labels and eligible lags only,https://mis.nyiso.com/public/P-4Alist.htm
+NYISO P-7A weather forecast,local target day,forecast date and member modified,prior-day archive proxy,revision possible,NYIS-only simulation after timestamp,https://mis.nyiso.com/public/P-7Alist.htm
+NOAA HRRR spot check,forecast valid UTC hour,cycle and S3 Last-Modified,verified current object metadata,two forecast objects only,availability audit only,https://registry.opendata.aws/noaa-hrrr-pds/
+Wikimedia views,UTC calendar day,archive retrieval,original per-day release unverified,revisions possible,exploratory only,https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/troubleshooting.html

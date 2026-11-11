@@ -1,0 +1,62 @@
+{
+  "release_sources": [
+    {
+      "url": "https://www.rockstargames.com/newswire/article/258aa538o412ok/grand-theft-auto-vi-is-now-coming-may-26-2026",
+      "use": "Prior May 26 release date"
+    },
+    {
+      "url": "https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026",
+      "use": "Delay to November 19"
+    },
+    {
+      "url": "https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s",
+      "use": "Local-midnight PS5 and Xbox Series launch and distinct preload schedules"
+    },
+    {
+      "url": "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+      "use": "November 10 preload confirmation and Xbox cloud availability"
+    },
+    {
+      "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-4",
+      "use": "November 9 schedule corroboration"
+    }
+  ],
+  "pilot_load": {
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv",
+    "docs": "https://www.eia.gov/electricity/930-content/about.html",
+    "terms": "https://www.eia.gov/about/copyrights_reuse.php",
+    "retrieved_utc": "2026-11-11T00:19:05Z",
+    "sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+    "revision_status": "Retrospective public extract. Original issue times and revisions are unavailable in this file.",
+    "frequency": "Hourly",
+    "timestamp": "UTC interval end",
+    "units": "MW",
+    "field": "Demand (MW)"
+  },
+  "candidates": [
+    {
+      "name": "NOAA Global Hourly",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+      "use": "Realized weather for retrospective adjustment",
+      "status": "Catalog verified"
+    },
+    {
+      "name": "NOAA HRRR",
+      "url": "https://emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/hrrr.php",
+      "use": "Archived weather forecasts with verified issuance and availability",
+      "status": "Catalog verified"
+    },
+    {
+      "name": "NYISO zonal LBMP",
+      "url": "https://mis.nyiso.com/public/menu.htm",
+      "use": "Day-ahead and real-time price pilot",
+      "status": "Portal verified"
+    },
+    {
+      "name": "Regional gaming exposure",
+      "use": "Pre-event treatment intensity",
+      "status": "ESA reports aggregate play by device. No qualifying BA-mappable platform-specific ownership series was verified.",
+      "url": "https://data.theesa.com/players"
+    }
+  ]
+}

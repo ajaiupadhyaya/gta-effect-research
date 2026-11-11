@@ -1,0 +1,12 @@
+# GTA Effect rebuild — executive findings
+
+The original study reproduced under its frozen assumptions. The submitted PDF matched the repository copy byte for byte, and a clean replay passed all 61 numeric and artifact checks. The original lag-enriched NYISO forecast had 2.90 times the MAE of a zero forecast.
+
+- **Forecast horizon matters.** Across 51,843 matched 2025 BA-hours, one-hour ridge reduced error by 318 MW and 0.096 MASE versus the eligible daily baseline. At four hours, the MASE interval straddled zero. At prior local noon, ridge was worse by 0.112 MASE.
+- **Weather extrapolation is a material failure mode.** Adding NYIS daily station forecasts increased MASE by 0.111. Losses were concentrated in June and when daily highs exceeded training support. A post-hoc bound returned −0.005 MASE, with a 95% interval of −0.043 to +0.035. The original global Wikipedia feature also failed to improve ridge.
+- **An illustrative gameplay load is hard to detect with the frozen fallback.** A 30 MW four-hour injection had the same 2.1% detection rate as zero injection over 48 historical six-BA panels. The first tested four-hour threshold exceeding 80% was 60 GW in the centered load-weighted design. This measures the noise of the simple preload-safe detector, with hypothetical participation and watts.
+- **Price association and forecast skill diverge.** A 100 MW contemporaneous surprise was associated with $3.30/MWh wider spreads in usual expected-load hours and $10.73/MWh in high hours. The capped high-hour slope was $6.47/MWh. On the forecast holdout, the boosted model with lagged surprises achieved $15.95/MWh MAE and lost to a $13.44/MWh seasonal median. Its issue time follows the virtual-bid cutoff. A separate 04:55 local archive test also failed to improve on its seasonal median.
+
+The scheduled gameplay release remained in the future on the audit date. The project withholds the confirmatory launch estimate, since a qualifying two-wave exposure series and BA crosswalk were unavailable. Exact first-publication vintages are also missing, so forecast results remain archive simulations. [Rockstar schedule](https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s) · [NYISO market clock](audit/market_feasibility.md)
+
+[Working paper](paper/main.pdf) · [Technical appendix](paper/appendix.pdf) · [Reproduction](README.md)

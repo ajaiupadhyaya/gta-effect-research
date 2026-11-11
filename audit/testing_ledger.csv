@@ -1,0 +1,9 @@
+family,class,decision,comparisons,dependence_and_multiplicity
+Original exposure interaction,confirmatory frozen 2026-11-10,withheld,one original primary estimand,gate unmet and no event outcomes
+Rebuilt load point forecasts,exploratory,score only,three horizons and three model contrasts each,pointwise paired 3 7 and 14 day block intervals
+Rebuilt weather,exploratory,score only,three NYIS paired specifications,pointwise intervals and matched diagnostics
+Original global attention,exploratory reproduced,strict vintage gate unmet,two actual and two shuffled variants,pointwise original week blocks
+Physical and injected scenarios,exploratory sensitivity,calibration diagnostic,48 combinations of duration weights error direction and centering,year-held-out null calibration and no inference across scenario grid
+Historical NYISO transmission,exploratory,association only,two surprise units and two response caps with three slope contrasts,week clustered pointwise intervals
+NYISO post-DAM forecasts,exploratory,forecast skill only,five paired MAE comparisons plus tail diagnostics,joint week blocks and interval sensitivity
+NYISO pre-DAM archive forecast,exploratory,forecast skill only,two paired MAE contrasts,3 7 and 14 day joint blocks

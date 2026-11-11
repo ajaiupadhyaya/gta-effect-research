@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\input{style.tex}
+\hypersetup{pdftitle={The GTA Effect: An Audited Quantitative Rebuild}}
+\title{\vspace{-1.3em}\textbf{The GTA Effect}\\[.3em]\large Forecasting, event detectability, and wholesale power prices}
+\author{Working paper and reproducibility audit}
+\date{November 10, 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We reproduce the original study and rebuild its demand, event-feasibility, and NYISO market tests. All \AuditCount{} numerical and artifact checks matched. In \ShortN{} matched 2025 authority-hours, ridge improved one-hour-ahead absolute error by \ShortMW{} MW on average. Its day-ahead comparison favored the daily seasonal baseline. The New York weather penalty concentrated outside trailing temperature support, while a post-hoc cap yielded an inconclusive average change. An illustrative \BaseShock{} MW gameplay pulse produced the same historical detection rate as zero injection. The contemporaneous price association survived alternate specifications, while a seasonal median beat boosting with lagged load surprises, \$\SeasonalPrice{} versus \$\EnrichedPrice{}/MWh MAE. The price forecast follows the virtual-bid cutoff. Gameplay outcomes, qualified regional exposure, and original publication vintages remain unavailable.
+\end{abstract}
+
+\section{Mechanisms and research questions}
+Britain's system operator has documented short demand pickups during major broadcasts \cite{neso}. A video-game launch could shift household console and display demand, displace other device use, or move workload through downloads and cloud infrastructure. Net household load can have either sign. Data-center and residential responses can occur at different times and locations.
+
+\exhibit{mechanism}{.97}{Potential channels from scheduled rollout to power prices. Weather and system conditions can affect both demand and prices.}
+The study estimates retrospective forecast accuracy at specified origins, evaluates the feasibility of measuring a gameplay shock, estimates contemporaneous load--spread associations, and tests price forecast skill before delivery. The preregistered event estimand is a differential change in BA demand per unit of geographic exposure. UTC-hour effects absorb a national common component. Market execution would require eligible data before the bid cutoff, market access, and a feasible settlement exposure.
+
+\section{Original replication, data, and timing}
+The submitted PDF matched the repository copy byte for byte. An isolated replay reproduced \AuditCount{} checks, including all original headline statistics, generated TeX tables and original figures. The original lag-enriched spread forecast had \OriginalPriceRatio{} times the MAE of a zero forecast. Matching the reported results establishes reproducibility under the original assumptions.
+
+The rebuilt SQLite warehouse retains six EIA-930 balancing authorities from 2022--2025 and 11 internal NYISO zones in 2025. EIA uses UTC hour ending. NYISO uses hour beginning, with both fall clock hours kept distinct. Source manifests record URLs, retrieval times and hashes. EIA documents demand revisions after original reports \cite{eia}. No verified first-publication timestamps were present for EIA load or Wikimedia views. We use a two-hour assumed load delay and classify the historical models as archive simulations.
+
+NYISO ZIP-member modification times provide archive availability proxies for prices, load, forecasts and weather. NYIS weather uses prior-day morning daily minima and maxima averaged across Albany, Buffalo and LaGuardia. Forecasts and realized weather are distinct. A NOAA spot check illustrates the difference between cycle and publication time. The 01 UTC HRRR grid and inventory missed the 02 UTC cutoff despite their initialization time \cite{hrrr}. The available evidence does not establish broad hourly weather-vintage coverage.
+
+\section{Study I. Demand forecasts}
+We evaluate one and four hours before interval start and local noon on the previous delivery day. The same target rows are used for each comparison at a given origin. The eligible daily baseline uses the 24-hour lag when available and the 48-hour lag otherwise. Other models use the weekly lag, the median of four weekly lags, ridge, hinge-augmented ridge and LightGBM. Calendar and forecast-temperature inputs follow the load literature \cite{fan,ke}. Hyperparameters are selected on two chronological 2024 validation windows. Monthly fits use the preceding 180 days. Training labels and lag inputs meet the origin's simulated delay. The reproduced neural comparison is retained as an exploratory result. The rebuild runs on CPU.
+
+Mean absolute scaled error (MASE) divides absolute error by the fold's training-period weekly-naive scale. Paired intervals resample calendar blocks across all authorities together. Three- and 14-day sensitivity complement the seven-day intervals. Empirical coverage of the ridge 80\% intervals ranged from \CoverageLow\% to \CoverageHigh\% across authorities at the one-hour origin.
+
+\begin{table}[!htbp]\centering
+\caption{Ridge minus the eligible daily baseline. Negative values favor ridge. Pooled 2025 holdouts, with pointwise 95\% intervals on MASE.}
+\begin{tabular}{lrrrrr}\toprule
+Origin & Hours & $\Delta$ MASE & Lower & Upper & $\Delta$ MAE (MW)\\\midrule
+\input{load_table.tex}
+\end{tabular}
+\end{table}
+\exhibit{load_intervals}{.93}{Paired load score differences across horizons. Joint week-block resampling preserves same-week regional shocks.}
+
+\subsection{Weather and attention}
+The matched NYIS weather run increased MASE by \WeatherGap{} in \WeatherN{} hours. June accounted for much of the increase, with a \WeatherJune{} change. Among \WeatherOutsideN{} hours with daily high forecasts above trailing support, the change was \WeatherOutside{}. Within support, it was \WeatherInside{}. A post-hoc sensitivity clipping appended weather features to the training range gave \WeatherClip{} [\WeatherClipLow, \WeatherClipHigh]. These comparisons locate the failure mode. Spatial averaging, daily rather than hourly coverage, and model misspecification remain possible contributors.
+
+The original global English Wikipedia feature increased ridge MASE by \OriginalAttention{}, and its neural ablation was inconclusive. The proxy has no BA geography or verified original publication times. Its strict-vintage eligibility test fails. Local gaming activity remains unmeasured.
+\exhibit{ablations}{.92}{NYIS weather diagnostics and the reproduced original Wikipedia result. Intervals are pointwise week-block estimates. The bounded variant is post-hoc.}
+
+\section{Study II. Event eligibility and detectable load}
+Rockstar's dated support notice schedules PS5 and Xbox Series gameplay for midnight local on November 19, 2026 \cite{rockstar}. The contiguous U.S. civil zones translate that schedule to 05:00 through 08:00 UTC. PS5 digital preload was scheduled for local midnight on November 10, and Xbox Series preload for 00:00 UTC globally that day. Account regions and physical download-code distribution qualify the schedule. Actual gameplay and mature outcome data were unavailable on November 10.
+
+The frozen design requires two pre-event ownership waves and a residential-customer-weighted geography crosswalk. ESA/YouGov's public aggregates characterize general participation \cite{esa}. They do not provide qualified BA-level PS5/Xbox Series household ownership. Six BAs offer little support for clustered inference, civil-zone staggering is not randomized, and cloud load can be spatially diffuse. We withhold the exposure-gradient estimate and all actual launch event-time estimates. The original preregistration remains frozen \cite{callaway}.
+
+Let eligible households be $N$, simultaneous participation $p$, net incremental watts $w$, and duration $h$. Peak MW equals $Npw/10^6$, and energy equals peak MW times $h$. Sony measures roughly 200 W gross on several PS5 models in tests of other games \cite{sony}. The base scenario uses three million eligible households, 10\% simultaneous participation and 100 W net for four hours. The upper scenario uses ten million, 25\%, 200 W and eight hours. They imply \BaseShock{} MW and \UpperShock{} MW. A negative substitution scenario is included. These are hypothetical inputs.
+
+We inject signed one-, four-, and eight-hour pulses into \PowerN{} complete historical fall Thursday panels. The preload-safe median forecast uses four same-local-hour historical donors. The experiment projects residuals onto equal or load-proportional templates and perturbs the allocation across authorities. The centered sensitivity removes calendar-month BA/hour median residuals with year-held-out calibration. A four-hour, load-weighted \BaseShock{} MW pulse yielded the null detection rate of \FalsePositive\%. The first tested grid point reaching 80\% was \PowerThreshold{} GW. This coarse threshold pertains to a simple weather-unadjusted detector, under the fallback. A causal or weather-adjusted design has a different noise process. The sum of local BA peaks need not occur at one UTC instant.
+\exhibit{synthetic_power}{.94}{Historical detection in \PowerN{} six-authority panels. The two scenario guides are sensitivity inputs. No GTA VI outcomes enter the test.}
+
+\section{Study III. NYISO transmission and forecast skill}
+The historical regression explains integrated real-time minus day-ahead LBMP using realized actual-minus-forecast load and an interaction with high expected load. The zone's high-load cutoff is the 90th percentile of trailing expected load. Controls include zone, local calendar effects, forecast demand, day-ahead price and forecast temperature. On \MarketAssocN{} April--December 2025 zone-hours, the fitted spread association per 100 MW is \$\MarketSlopeNormal{}/MWh in usual hours and \$\MarketSlopeHigh{}/MWh in high hours. Capping spreads at \$250/MWh in absolute value reduces the high-hour estimate to \$\MarketSlopeCapped{}/MWh. Relative-load slopes are also available. High expected load is a demand regime. Reserve scarcity, outages and congestion remain potential shared drivers.
+\exhibit{market_association}{.92}{Conditional historical association with pointwise 95\% week-clustered intervals. Actual load surprise and real-time spreads share the delivery interval.}
+
+The post-DAM forecast issues one hour before delivery. Day-ahead LBMP, forecast load and temperature require eligible archive timestamps. The enriched variants add past load errors only when both source archives pass the cutoff. The six-month holdout uses 120-day rolling fits and inner validation for boosting rounds. The seasonal median uses zone, local hour and weekday/weekend. Clipped ridge, boosted conditional medians and quantiles, and a spike classifier complement the zero forecast.
+
+\begin{table}[!htbp]\centering
+\caption{July--December 2025 spread forecasts. USD/MWh. Tail MAE conditions on realized absolute spread of at least \$50/MWh.}
+\begin{tabular}{lrrrr}\toprule
+Model & Hours & MAE & RMSE & Tail MAE\\\midrule
+\input{price_table.tex}
+\end{tabular}
+\end{table}
+Adding past load surprises to the boosted median changed MAE by \MarketLagGap{} [\MarketLagLow, \MarketLagHigh]. The enriched model still lost to the seasonal median by \MarketStrongGap{} [\MarketStrongLow, \MarketStrongHigh] USD/MWh. Spike recall and point forecast MAE capture different objectives. The appendix and scorecards report both.
+
+\section{Market feasibility and conclusion}
+The normal NYISO day-ahead bid cutoff is 05:00 local on the previous day. Cleared day-ahead prices are published later. Virtual supply and load bids enter the day-ahead market with an offsetting real-time settlement \cite{nyiso,virtual}. The one-hour forecast follows the virtual-bid deadline and uses cleared day-ahead prices. A separate archive simulation issues at 04:55 local on the prior day, excludes target cleared prices, forecasts and weather, and uses only calendar and eligible earlier spreads and load surprises. The boosted model's MAE was \$\PredamModel{}/MWh against \$\PredamSeasonal{}/MWh for its seasonal median. Its difference was \PredamGap{} [\PredamLow, \PredamHigh] USD/MWh. Participant eligibility, accepted prices, costs and capacity were not established. No actionable backtest established.
+
+Short-horizon load forecast gains and historical load--spread associations are reproducible. The available inputs leave gameplay causality and original-vintage forecast skill unresolved. A verified release and mature observations can support the frozen descriptive fallback. The confirmatory estimate requires independently measured pre-event geographic exposure and a credible inference design.
+
+\begin{thebibliography}{99}\small
+\bibitem{neso} National Energy System Operator. \href{https://www.neso.energy/news/euro-2020-and-tv-pick-effect}{EURO 2020 and the TV pickup effect}. 2021.
+\bibitem{eia} U.S. Energy Information Administration. \href{https://www.eia.gov/electricity/930-content/about.html}{About the EIA-930 data}.
+\bibitem{hrrr} NOAA. \href{https://registry.opendata.aws/noaa-hrrr-pds/}{High-Resolution Rapid Refresh archive}.
+\bibitem{fan} Fan, S., and R. J. Hyndman. \href{https://robjhyndman.com/publications/stlf/}{Short-term load forecasting based on a semi-parametric additive model}. \emph{IEEE Transactions on Power Systems}, 27(1), 2012.
+\bibitem{ke} Ke, G., et al. \href{https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}{LightGBM: A highly efficient gradient boosting decision tree}. \emph{NeurIPS}, 2017.
+\bibitem{rockstar} Rockstar Games. \href{https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s}{Regional pre-load and release times}. November 3, 2026.
+\bibitem{esa} Entertainment Software Association. \href{https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2026-data/}{2026 Essential Facts About the U.S. Video Game Industry}.
+\bibitem{callaway} Callaway, B., A. Goodman-Bacon and P. H. C. Sant'Anna. \href{https://arxiv.org/abs/2107.02637}{Difference-in-differences with a continuous treatment}. arXiv:2107.02637.
+\bibitem{sony} Sony Interactive Entertainment. \href{https://www.playstation.com/en-gb/legal/ecodesign/}{Energy efficiency and ecodesign measurements}.
+\bibitem{nyiso} New York ISO. \href{https://www.nyiso.com/documents/20142/2923301/dayahd_schd_mnl.pdf/0024bc71-4dd9-fa80-a816-f9f3e26ea53a}{Day-Ahead Scheduling Manual}, section 2.2.
+\bibitem{virtual} New York ISO. \href{https://www.nyiso.com/documents/20142/25467833/Inputs-Used-to-Determine-Schedules-and-Clearing-Prices.pdf/ef1cf305-0676-7714-0aa0-0eaa2177a53a}{Inputs Used to Determine Schedules and Clearing Prices}, virtual trading module.
+\end{thebibliography}
+\end{document}

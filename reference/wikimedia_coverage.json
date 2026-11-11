@@ -1,0 +1,16 @@
+{
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Grand_Theft_Auto_VI/daily/20220101/20251231",
+  "sha256": "9c6b2cee9984810bfb4a515e8d4fd8e6d04bfa5058e14b411aa940952cb6fa9d",
+  "retrieved_utc": "2026-11-11T00:43:38+00:00",
+  "terms_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+  "first_requested_day_utc": "2022-01-01",
+  "last_requested_day_utc": "2025-12-31",
+  "days_expected": 1461,
+  "days_returned": 1460,
+  "missing_days": [
+    "2023-06-24"
+  ],
+  "coverage_geography": "Global English-language Wikipedia",
+  "forecast_use": "Exploratory only. Issue-time history is not verified.",
+  "assumed_buffer_after_utc_day_end_hours": 72.0
+}

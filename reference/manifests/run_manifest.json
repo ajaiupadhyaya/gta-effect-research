@@ -1,0 +1,11 @@
+{
+  "preregistration": {
+    "path": "preregistration.md",
+    "frozen_utc": "2026-11-11T00:20:22+00:00",
+    "sha256": "5e68dd1e4bb260d905e908efe28020fec843a0ebfce6d8904eb86107dc083599"
+  },
+  "event_outcomes_inspected": false,
+  "event_status": "scheduled",
+  "study_config_sha256": "6542855178aa0cd8551dca49eb95f346d17b3be2a02edb04ce3aad9d62700196",
+  "release_sources_verified_on_local_date": "2026-11-10"
+}

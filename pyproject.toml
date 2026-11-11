@@ -1,0 +1,12 @@
+[project]
+name = "gta-effect-rebuild"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+description = "Reproducibility audit and exploratory power-market research"
+
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

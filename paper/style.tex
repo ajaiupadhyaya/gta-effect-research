@@ -1,0 +1,17 @@
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,xcolor,amsmath,caption}
+\definecolor{researchteal}{HTML}{087D79}
+\usepackage[colorlinks=true,allcolors=researchteal]{hyperref}
+\graphicspath{{../figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.78}
+\setcounter{totalnumber}{4}
+\newcommand{\exhibit}[3]{\begin{figure}[!htbp]\centering
+\includegraphics[width=#2\linewidth]{#1.png}\caption{#3}\end{figure}}
+\input{values.tex}

@@ -1,0 +1,12 @@
+source,group,retained,excluded,reason
+EIA-930,CISO,34963,101,unusable or missing hour
+EIA-930,ERCO,35016,48,unusable or missing hour
+EIA-930,ISNE,35062,2,unusable or missing hour
+EIA-930,MISO,35014,50,unusable or missing hour
+EIA-930,NYIS,35059,5,unusable or missing hour
+EIA-930,PJM,34944,120,unusable or missing hour
+palIntegrated,11 internal NYISO zones,96360,,valid product rows before matched intersection
+isolf,11 internal NYISO zones,95832,,valid product rows before matched intersection
+damlbmp,11 internal NYISO zones,96360,,valid product rows before matched intersection
+rtlbmp,11 internal NYISO zones,96360,,valid product rows before matched intersection
+NYISO joined,11 internal zones,95304,1056,missing required product or weather
