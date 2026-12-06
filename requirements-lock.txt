@@ -18,6 +18,6 @@ python-dateutil==4.0.0
 scipy==1.15.3
 setuptools==84.2.1
 sympy==1.14.0
-torch==2.7.1
+torch==2.13.0
 typing-extensions==4.16.0
 tzdata==2026.6
